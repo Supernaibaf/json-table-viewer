@@ -1,0 +1,172 @@
+import { useMemo, useState } from "react";
+import {
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnDef,
+  type ColumnFiltersState,
+  type FilterFn,
+  type SortingState,
+} from "@tanstack/react-table";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { compareCells, formatCell, type JsonCell, type JsonRow, type JsonTableData } from "@/lib/json-table";
+
+const includesText: FilterFn<JsonRow> = (row, columnId, filter: string) =>
+  formatCell(row.getValue<JsonCell | undefined>(columnId)).toLowerCase().includes(filter.toLowerCase());
+
+export function JsonDataTable({ data }: { data: JsonTableData }) {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [globalFilter, setGlobalFilter] = useState("");
+  const columns = useMemo<ColumnDef<JsonRow>[]>(
+    () =>
+      data.columns.map(({ id, label }) => ({
+        id,
+        header: label,
+        accessorFn: (row) => row[id],
+        cell: ({ getValue }) => formatCell(getValue<JsonCell | undefined>()),
+        sortingFn: (left, right, columnId) =>
+          compareCells(left.getValue<JsonCell | undefined>(columnId), right.getValue<JsonCell | undefined>(columnId)),
+        sortDescFirst: false,
+        sortUndefined: "last",
+        filterFn: includesText,
+        enableGlobalFilter: true,
+      })),
+    [data.columns],
+  );
+
+  // eslint-disable-next-line react-hooks/incompatible-library -- This app does not use React Compiler.
+  const table = useReactTable({
+    data: data.rows,
+    columns,
+    state: { sorting, columnFilters, globalFilter },
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onGlobalFilterChange: setGlobalFilter,
+    globalFilterFn: includesText,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    initialState: { pagination: { pageSize: 25 } },
+  });
+
+  const filteredCount = table.getFilteredRowModel().rows.length;
+  const pageCount = Math.max(1, table.getPageCount());
+  const hasChanges = sorting.length > 0 || columnFilters.length > 0 || globalFilter !== "";
+
+  return (
+    <div className="min-w-0 space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Input
+          aria-label="Search all columns"
+          placeholder="Search all columns..."
+          className="max-w-sm"
+          value={globalFilter}
+          onChange={(event) => setGlobalFilter(event.target.value)}
+        />
+        <Button
+          variant="outline"
+          disabled={!hasChanges}
+          onClick={() => {
+            setSorting([]);
+            setColumnFilters([]);
+            setGlobalFilter("");
+            table.setPageIndex(0);
+          }}
+        >
+          Reset table
+        </Button>
+      </div>
+
+      {data.columns.length === 0 ? (
+        <p className="rounded-lg border p-8 text-center text-muted-foreground">This JSON document has no rows.</p>
+      ) : (
+        <div className="max-h-[60vh] overflow-auto rounded-lg border">
+          <Table aria-label="JSON data">
+            <TableHeader>
+              {table.getHeaderGroups().map((group) => (
+                <TableRow key={group.id}>
+                  {group.headers.map((header) => {
+                    const sort = header.column.getIsSorted();
+                    return (
+                      <TableHead
+                        key={header.id}
+                        aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : "none"}
+                        className="min-w-40 py-2"
+                      >
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={header.column.getToggleSortingHandler()}
+                          aria-label={`Sort ${header.column.columnDef.header}`}
+                        >
+                          {flexRender(header.column.columnDef.header, header.getContext())}
+                          <span aria-hidden="true">
+                            {sort === "asc" ? "\u2191" : sort === "desc" ? "\u2193" : "\u2195"}
+                          </span>
+                        </Button>
+                        <Input
+                          aria-label={`Filter ${header.column.columnDef.header}`}
+                          placeholder="Filter..."
+                          value={String(header.column.getFilterValue() ?? "")}
+                          onChange={(event) => header.column.setFilterValue(event.target.value)}
+                        />
+                      </TableHead>
+                    );
+                  })}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {table.getRowModel().rows.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
+                    No rows match your filters.
+                  </TableCell>
+                </TableRow>
+              ) : (
+                table.getRowModel().rows.map((row) => (
+                  <TableRow key={row.id}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className="whitespace-pre">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <p role="status" className="text-muted-foreground">
+          {filteredCount} of {data.rows.length} rows
+        </p>
+        <div className="flex items-center gap-3">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={!table.getCanPreviousPage()}
+            onClick={() => table.previousPage()}
+          >
+            Previous
+          </Button>
+          <span>
+            Page {table.getState().pagination.pageIndex + 1} of {pageCount}
+          </span>
+          <Button variant="outline" size="sm" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
+            Next
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
