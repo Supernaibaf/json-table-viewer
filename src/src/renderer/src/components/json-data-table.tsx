@@ -201,7 +201,7 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
         <label className="flex items-center gap-2">
           Rows per page
           <select
-            className="h-8 rounded-md border border-input bg-background px-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-8 rounded-md border border-input bg-background px-2 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             value={table.getState().pagination.pageSize}
             onChange={(event) => {
               table.setPageSize(Number(event.target.value));
