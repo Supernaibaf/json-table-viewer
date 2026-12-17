@@ -1,8 +1,43 @@
 # JSON Table Viewer
 
-A desktop hello-world app built with Electron, React, TypeScript, Vite, and
-shadcn/ui with Base UI. It includes a simple counter button.
-JSON file loading and table display are not implemented yet.
+A desktop JSON viewer built with Electron, React, TypeScript, Vite,
+shadcn/ui with Base UI, and TanStack Table v8.
+
+## Viewing JSON
+
+Click **Open JSON file** to select a local file. Once it opens, switch between:
+
+- **Table**: One column per property, with nested objects flattened into paths
+  such as `address.city`. Click a column header to cycle through ascending,
+  descending, and unsorted order. Use the search field to filter all columns,
+  or the fields beneath column headers to filter individual columns. Filters
+  combine, are case-insensitive, and match displayed text. **Reset table**
+  clears sorting and filters. Rows are paginated in groups of 25.
+- **Source**: The original file text, including its whitespace, displayed
+  read-only. Table sorting and filtering do not change the source.
+
+Opening another file resets the table controls and selects the Table tab.
+Unreadable or malformed JSON produces an error without replacing the current
+document. File contents are read locally; they are not uploaded.
+
+### Flattening and array expansion
+
+Array elements become separate rows, repeating the containing object's other
+values. Arrays of objects flatten recursively, without array indexes in column
+names. Sibling arrays produce every combination: for example,
+`{"id":1,"tags":["a","b"],"scores":[10,20]}` produces four rows.
+This can produce many rows when several arrays occur in one record.
+
+Columns include properties found in any row. Missing values have blank cells;
+`null`, `false`, `0`, and empty strings (`""`) remain visible. Nested empty arrays
+and empty objects appear as `[]` and `{}` rather than removing their record.
+An empty root array has no rows. Root primitives use a `(value)` column.
+
+Ordinary nested keys use dot notation. Keys containing punctuation, spaces, or
+empty names use JSON-quoted bracket notation, so a literal `a.b` key appears as
+`["a.b"]`, distinct from a nested `a.b` path. Numeric values sort numerically;
+mixed types sort in a consistent order (null, booleans, numbers, strings, empty
+arrays, empty objects), with missing values last.
 
 ## Getting started
 
@@ -19,6 +54,9 @@ run `npm run preview`. Run `npm run typecheck` to type-check without building.
 Run `npm run lint` to check the JavaScript, TypeScript, and React code with
 ESLint's recommended rules. Run `npm run format` to format the project with
 Prettier, or `npm run format:check` to check formatting without changing files.
+
+Run `npm test` for the JSON normalization and value-sorting tests, using Node's
+built-in test runner.
 
 To add another shadcn/ui component, run `npx shadcn@latest add <component>`
 from this directory. Components are generated under `src/renderer/src/components`.
