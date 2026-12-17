@@ -49,6 +49,8 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
     onColumnFiltersChange: setColumnFilters,
     onGlobalFilterChange: setGlobalFilter,
     globalFilterFn: includesText,
+    // JSON columns can start with null, booleans, or missing values.
+    getColumnCanGlobalFilter: () => true,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getSortedRowModel: getSortedRowModel(),
