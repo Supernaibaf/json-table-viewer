@@ -1,10 +1,11 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, nativeImage } from "electron";
 import { join } from "node:path";
 
 function createWindow(): void {
   const window = new BrowserWindow({
     width: 900,
     height: 600,
+    icon: join(import.meta.dirname, "../renderer/app-icon.png"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -20,6 +21,10 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
+  if (process.platform === "darwin") {
+    app.dock?.setIcon(nativeImage.createFromPath(join(import.meta.dirname, "../renderer/app-icon.png")));
+  }
+
   createWindow();
 
   app.on("activate", () => {

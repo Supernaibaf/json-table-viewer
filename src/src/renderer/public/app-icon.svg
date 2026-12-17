@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#263b78" />
+      <stop offset="1" stop-color="#111a3a" />
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#55e0c0" />
+      <stop offset="1" stop-color="#24b99f" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#background)" />
+  <path
+    d="M512 100a412 412 0 1 1 0 824 412 412 0 0 1 0-824Z"
+    fill="#ffffff"
+    opacity=".035"
+  />
+  <rect x="204" y="188" width="616" height="648" rx="68" fill="#f7f9ff" />
+  <rect x="204" y="188" width="616" height="148" rx="68" fill="url(#header)" />
+  <path d="M204 268h616v68H204z" fill="url(#header)" />
+  <circle cx="278" cy="262" r="13" fill="#133c57" opacity=".55" />
+  <circle cx="326" cy="262" r="13" fill="#133c57" opacity=".35" />
+  <circle cx="374" cy="262" r="13" fill="#133c57" opacity=".2" />
+  <rect x="264" y="388" width="496" height="356" rx="28" fill="#e8edf8" />
+  <path d="M264 416a28 28 0 0 1 28-28h440a28 28 0 0 1 28 28v68H264z" fill="#455bd1" />
+  <path d="M429 388v356M594 388v356M264 484h496M264 570h496M264 656h496" fill="none" stroke="#c8d1e4" stroke-width="12" />
+  <path d="M429 484v86h165v-86z" fill="#55dfbf" opacity=".85" />
+  <path d="M322 426h48M487 426h48M652 426h48" stroke="#fff" stroke-linecap="round" stroke-width="14" opacity=".9" />
+  <path d="M300 510h54M465 510h54M630 510h54M300 596h54M630 596h54M300 682h54M465 682h54M630 682h54" stroke="#8391ad" stroke-linecap="round" stroke-width="14" opacity=".75" />
+  <path d="M280 394c-24 0-36 15-36 42v46c0 20-8 30-24 30 16 0 24 10 24 30v46c0 27 12 42 36 42" fill="none" stroke="#edaa56" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" />
+  <path d="M744 394c24 0 36 15 36 42v46c0 20 8 30 24 30-16 0-24 10-24 30v46c0 27-12 42-36 42" fill="none" stroke="#edaa56" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" />
+</svg>
