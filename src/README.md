@@ -13,7 +13,8 @@ Click **Open JSON file** to select a local file. Once it opens, switch between:
   or click a column's filter icon to open its filter input. Active column filters
   have a highlighted icon and dot; **Clear filter** removes that column's filter. Filters
   combine, are case-insensitive, and match displayed text. **Reset table**
-  clears sorting and filters. Rows are paginated in groups of 25.
+  clears sorting and filters. **Rows per page** offers 25 (the default), 50, or
+  100 rows. Changing the page size returns to the first page.
 - **Source**: The original file text, including its whitespace, displayed
   read-only. Table sorting and filtering do not change the source.
 

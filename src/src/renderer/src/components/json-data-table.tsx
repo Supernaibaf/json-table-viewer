@@ -198,6 +198,23 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
         <p role="status" className="text-muted-foreground">
           {filteredCount} of {data.rows.length} rows
         </p>
+        <label className="flex items-center gap-2">
+          Rows per page
+          <select
+            className="h-8 rounded-md border border-input bg-background px-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            value={table.getState().pagination.pageSize}
+            onChange={(event) => {
+              table.setPageSize(Number(event.target.value));
+              table.setPageIndex(0);
+            }}
+          >
+            {[25, 50, 100].map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="flex items-center gap-3">
           <Button
             variant="outline"
