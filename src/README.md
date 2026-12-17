@@ -20,6 +20,7 @@ Click **Open JSON file** to select a local file. Once it opens, switch between:
 
 The tabs stay above the active view. Table and Source fill the remaining window
 space and scroll internally, keeping the page and pagination controls in place.
+Table headers stay visible while scrolling through rows.
 
 Opening another file resets the table controls and selects the Table tab.
 Unreadable or malformed JSON produces an error without replacing the current
