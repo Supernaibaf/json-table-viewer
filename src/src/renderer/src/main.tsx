@@ -49,11 +49,15 @@ function App() {
   }
 
   return (
-    <main className="min-h-screen min-w-0 space-y-6 p-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
+    <main className="flex h-dvh min-w-0 flex-col gap-4 overflow-hidden p-6">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold">JSON Table Viewer</h1>
-          {document && <p className="break-all text-sm text-muted-foreground">{document.filename}</p>}
+          {document && (
+            <p className="truncate text-sm text-muted-foreground" title={document.filename}>
+              {document.filename}
+            </p>
+          )}
         </div>
         <Button type="button" disabled={loading} onClick={() => fileInput.current?.click()}>
           {loading ? "Opening..." : "Open JSON file"}
@@ -74,9 +78,13 @@ function App() {
         />
       </header>
 
-      {loading && <p role="status">Opening JSON file...</p>}
+      {loading && (
+        <p role="status" className="shrink-0">
+          Opening JSON file...
+        </p>
+      )}
       {error && (
-        <p role="alert" className="break-words text-destructive">
+        <p role="alert" className="max-h-24 shrink-0 overflow-auto break-words text-destructive">
           {error}
         </p>
       )}
@@ -87,19 +95,19 @@ function App() {
           onValueChange={(value) => {
             if (value === "table" || value === "source") setTab(value);
           }}
-          className="min-w-0 gap-4"
+          className="min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden"
         >
-          <TabsList aria-label="Document view">
+          <TabsList aria-label="Document view" className="shrink-0">
             <TabsTrigger value="table">Table</TabsTrigger>
             <TabsTrigger value="source">Source</TabsTrigger>
           </TabsList>
-          <TabsContent value="table" keepMounted>
+          <TabsContent value="table" keepMounted className="min-h-0 min-w-0 overflow-hidden">
             <JsonDataTable key={document.version} data={document.data} />
           </TabsContent>
-          <TabsContent value="source">
+          <TabsContent value="source" className="min-h-0 min-w-0 overflow-hidden">
             <pre
               aria-label="JSON source"
-              className="max-h-[75vh] overflow-auto rounded-lg border bg-card p-4 text-sm"
+              className="h-full overflow-auto rounded-lg border bg-card p-4 text-sm"
               tabIndex={0}
             >
               {document.source}
@@ -107,7 +115,7 @@ function App() {
           </TabsContent>
         </Tabs>
       ) : (
-        <div className="rounded-lg border border-dashed p-12 text-center">
+        <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-dashed p-12 text-center">
           <h2 className="text-lg font-semibold">Open a JSON file to get started</h2>
           <p className="mt-2 text-muted-foreground">Explore its data in a table or view the original source.</p>
         </div>

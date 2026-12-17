@@ -63,8 +63,8 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
   const hasChanges = sorting.length > 0 || columnFilters.length > 0 || globalFilter !== "";
 
   return (
-    <div className="min-w-0 space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="flex h-full min-h-0 min-w-0 flex-col gap-4">
+      <div className="flex shrink-0 flex-wrap items-center gap-3">
         <Input
           aria-label="Search all columns"
           placeholder="Search all columns..."
@@ -87,10 +87,12 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
       </div>
 
       {data.columns.length === 0 ? (
-        <p className="rounded-lg border p-8 text-center text-muted-foreground">This JSON document has no rows.</p>
+        <p className="min-h-0 flex-1 overflow-auto rounded-lg border p-8 text-center text-muted-foreground">
+          This JSON document has no rows.
+        </p>
       ) : (
-        <div className="max-h-[60vh] overflow-auto rounded-lg border">
-          <Table aria-label="JSON data">
+        <div className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg border">
+          <Table aria-label="JSON data" containerClassName="h-full overflow-auto">
             <TableHeader>
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>
@@ -148,7 +150,7 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 text-sm">
         <p role="status" className="text-muted-foreground">
           {filteredCount} of {data.rows.length} rows
         </p>

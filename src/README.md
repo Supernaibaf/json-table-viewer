@@ -16,6 +16,9 @@ Click **Open JSON file** to select a local file. Once it opens, switch between:
 - **Source**: The original file text, including its whitespace, displayed
   read-only. Table sorting and filtering do not change the source.
 
+The tabs stay above the active view. Table and Source fill the remaining window
+space and scroll internally, keeping the page and pagination controls in place.
+
 Opening another file resets the table controls and selects the Table tab.
 Unreadable or malformed JSON produces an error without replacing the current
 document. File contents are read locally; they are not uploaded.
