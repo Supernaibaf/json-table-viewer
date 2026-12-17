@@ -1,6 +1,7 @@
 # JSON Table Viewer
 
-A desktop hello-world app built with Electron, React, TypeScript, and Vite.
+A desktop hello-world app built with Electron, React, TypeScript, Vite, and
+shadcn/ui with Base UI. It includes a simple counter button.
 JSON file loading and table display are not implemented yet.
 
 ## Getting started
@@ -18,3 +19,6 @@ run `npm run preview`. Run `npm run typecheck` to type-check without building.
 Run `npm run lint` to check the JavaScript, TypeScript, and React code with
 ESLint's recommended rules. Run `npm run format` to format the project with
 Prettier, or `npm run format:check` to check formatting without changing files.
+
+To add another shadcn/ui component, run `npx shadcn@latest add <component>`
+from this directory. Components are generated under `src/renderer/src/components`.

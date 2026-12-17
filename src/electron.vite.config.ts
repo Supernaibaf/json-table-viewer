@@ -1,6 +1,15 @@
 import { defineConfig } from "electron-vite";
+import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   main: {},
-  renderer: {},
+  renderer: {
+    plugins: [tailwindcss()],
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL("./src/renderer/src", import.meta.url)),
+      },
+    },
+  },
 });
