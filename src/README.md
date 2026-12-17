@@ -16,7 +16,9 @@ Click **Open JSON file** to select a local file. Once it opens, switch between:
   clears sorting and filters. **Rows per page** offers 25 (the default), 50, or
   100 rows. Changing the page size returns to the first page.
 - **Source**: The original file text, including its whitespace, displayed
-  read-only. Table sorting and filtering do not change the source.
+  read-only with line numbers and JSON syntax highlighting. The line-number
+  gutter stays visible during horizontal scrolling and is excluded from text
+  selection. Table sorting and filtering do not change the source.
 
 The tabs stay above the active view. Table and Source fill the remaining window
 space and scroll internally, keeping the page and pagination controls in place.
@@ -61,7 +63,7 @@ Run `npm run lint` to check the JavaScript, TypeScript, and React code with
 ESLint's recommended rules. Run `npm run format` to format the project with
 Prettier, or `npm run format:check` to check formatting without changing files.
 
-Run `npm test` for the JSON normalization and value-sorting tests, using Node's
+Run `npm test` for the JSON normalization, value-sorting, and source-highlighting tests, using Node's
 built-in test runner.
 
 To add another shadcn/ui component, run `npx shadcn@latest add <component>`

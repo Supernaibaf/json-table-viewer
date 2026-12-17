@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { JsonDataTable } from "@/components/json-data-table";
+import { JsonSource } from "@/components/json-source";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { normalizeJson, type JsonTableData } from "@/lib/json-table";
@@ -105,13 +106,7 @@ function App() {
             <JsonDataTable key={document.version} data={document.data} />
           </TabsContent>
           <TabsContent value="source" className="min-h-0 min-w-0 overflow-hidden">
-            <pre
-              aria-label="JSON source"
-              className="h-full overflow-auto rounded-lg border bg-card p-4 text-sm"
-              tabIndex={0}
-            >
-              {document.source}
-            </pre>
+            <JsonSource source={document.source} />
           </TabsContent>
         </Tabs>
       ) : (

@@ -86,3 +86,47 @@
     @apply bg-background text-foreground;
   }
 }
+
+.json-source .token.property {
+  color: #6d28d9;
+}
+
+.json-source .token.string {
+  color: #166534;
+}
+
+.json-source .token.number {
+  color: #9a3412;
+}
+
+.json-source .token.boolean,
+.json-source .token.null {
+  color: #1d4ed8;
+}
+
+.json-source .token.punctuation,
+.json-source .token.operator {
+  color: #525252;
+}
+
+.dark .json-source .token.property {
+  color: #c4b5fd;
+}
+
+.dark .json-source .token.string {
+  color: #86efac;
+}
+
+.dark .json-source .token.number {
+  color: #fdba74;
+}
+
+.dark .json-source .token.boolean,
+.dark .json-source .token.null {
+  color: #93c5fd;
+}
+
+.dark .json-source .token.punctuation,
+.dark .json-source .token.operator {
+  color: #a3a3a3;
+}
