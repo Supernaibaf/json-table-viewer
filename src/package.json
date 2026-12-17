@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "build": "npm run typecheck && electron-vite build",
+    "package": "npm run build && electron-packager . \"JSON Table Viewer\" --out=dist --overwrite",
     "preview": "electron-vite preview"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electron/packager": "^20.3.1",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.0.0",

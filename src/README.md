@@ -22,3 +22,12 @@ Prettier, or `npm run format:check` to check formatting without changing files.
 
 To add another shadcn/ui component, run `npx shadcn@latest add <component>`
 from this directory. Components are generated under `src/renderer/src/components`.
+
+## Packaging
+
+Run `npm run package` from this directory to build and package the app for
+your current operating system and CPU architecture. The output is placed in
+`dist/`; on macOS, open the `.app` inside the generated directory. Packaging
+again replaces the previous output for the same platform and architecture.
+
+The packaged app is unsigned, so your operating system may warn when opening it.
