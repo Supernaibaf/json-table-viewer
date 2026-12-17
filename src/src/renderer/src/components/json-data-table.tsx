@@ -69,12 +69,13 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
         <Input
           aria-label="Search all columns"
           placeholder="Search all columns..."
-          className="max-w-sm"
+          className="max-w-sm focus-visible:ring-inset"
           value={globalFilter}
           onChange={(event) => setGlobalFilter(event.target.value)}
         />
         <Button
           variant="outline"
+          className="focus-visible:ring-inset"
           disabled={!hasChanges}
           onClick={() => {
             setSorting([]);
@@ -219,6 +220,7 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
           <Button
             variant="outline"
             size="sm"
+            className="focus-visible:ring-inset"
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.previousPage()}
           >
@@ -227,7 +229,13 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
           <span>
             Page {table.getState().pagination.pageIndex + 1} of {pageCount}
           </span>
-          <Button variant="outline" size="sm" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="focus-visible:ring-inset"
+            disabled={!table.getCanNextPage()}
+            onClick={() => table.nextPage()}
+          >
             Next
           </Button>
         </div>
