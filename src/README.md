@@ -10,7 +10,8 @@ Click **Open JSON file** to select a local file. Once it opens, switch between:
 - **Table**: One column per property, with nested objects flattened into paths
   such as `address.city`. Click a column header to cycle through ascending,
   descending, and unsorted order. Use the search field to filter all columns,
-  or the fields beneath column headers to filter individual columns. Filters
+  or click a column's filter icon to open its filter input. Active column filters
+  have a highlighted icon and dot; **Clear filter** removes that column's filter. Filters
   combine, are case-insensitive, and match displayed text. **Reset table**
   clears sorting and filters. Rows are paginated in groups of 25.
 - **Source**: The original file text, including its whitespace, displayed

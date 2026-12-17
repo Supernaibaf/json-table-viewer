@@ -13,6 +13,7 @@ import {
 } from "@tanstack/react-table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { compareCells, formatCell, type JsonCell, type JsonRow, type JsonTableData } from "@/lib/json-table";
 
@@ -98,29 +99,72 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
                 <TableRow key={group.id}>
                   {group.headers.map((header) => {
                     const sort = header.column.getIsSorted();
+                    const isFiltered = header.column.getIsFiltered();
                     return (
                       <TableHead
                         key={header.id}
                         aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : "none"}
                         className="min-w-40 py-2"
                       >
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={header.column.getToggleSortingHandler()}
-                          aria-label={`Sort ${header.column.columnDef.header}`}
-                        >
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          <span aria-hidden="true">
-                            {sort === "asc" ? "\u2191" : sort === "desc" ? "\u2193" : "\u2195"}
-                          </span>
-                        </Button>
-                        <Input
-                          aria-label={`Filter ${header.column.columnDef.header}`}
-                          placeholder="Filter..."
-                          value={String(header.column.getFilterValue() ?? "")}
-                          onChange={(event) => header.column.setFilterValue(event.target.value)}
-                        />
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={header.column.getToggleSortingHandler()}
+                            aria-label={`Sort ${header.column.columnDef.header}`}
+                          >
+                            {flexRender(header.column.columnDef.header, header.getContext())}
+                            <span aria-hidden="true">
+                              {sort === "asc" ? "\u2191" : sort === "desc" ? "\u2193" : "\u2195"}
+                            </span>
+                          </Button>
+                          <Popover>
+                            <PopoverTrigger
+                              render={
+                                <Button
+                                  variant={isFiltered ? "secondary" : "ghost"}
+                                  size="icon-sm"
+                                  className="relative"
+                                  aria-label={`Filter ${header.column.columnDef.header}${isFiltered ? " (active)" : ""}`}
+                                >
+                                  <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M4 4h16l-6 7v7l-4 2v-9z" />
+                                  </svg>
+                                  {isFiltered && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="absolute right-0 top-0 size-2 rounded-full bg-primary"
+                                    />
+                                  )}
+                                </Button>
+                              }
+                            />
+                            <PopoverContent align="start" className="max-w-[calc(100vw-2rem)]">
+                              <PopoverTitle>Filter {String(header.column.columnDef.header)}</PopoverTitle>
+                              <Input
+                                aria-label={`Filter ${header.column.columnDef.header}`}
+                                placeholder="Filter..."
+                                value={String(header.column.getFilterValue() ?? "")}
+                                onChange={(event) => header.column.setFilterValue(event.target.value)}
+                              />
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={!isFiltered}
+                                onClick={() => header.column.setFilterValue("")}
+                              >
+                                Clear filter
+                              </Button>
+                            </PopoverContent>
+                          </Popover>
+                        </div>
                       </TableHead>
                     );
                   })}
