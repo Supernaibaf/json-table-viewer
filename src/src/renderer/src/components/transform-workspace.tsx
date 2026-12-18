@@ -16,47 +16,47 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
   const pendingEdits = transform.draft !== transform.appliedCode;
 
   return (
-    <div className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 overflow-y-auto min-[800px]:grid-cols-3 min-[800px]:grid-rows-[auto_minmax(0,1fr)_auto] min-[800px]:overflow-hidden">
+    <div className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 overflow-y-auto min-[800px]:grid-cols-3 min-[800px]:grid-rows-1 min-[800px]:overflow-hidden">
       <section
         aria-labelledby="original-heading"
-        className="flex min-h-80 min-w-0 flex-col gap-2 min-[800px]:row-span-3 min-[800px]:grid min-[800px]:min-h-0 min-[800px]:grid-rows-subgrid"
+        className="flex min-h-80 min-w-0 flex-col gap-2 overflow-hidden min-[800px]:min-h-0"
       >
-        <header className="flex min-h-8 shrink-0 items-center">
+        <header className="flex min-h-16 shrink-0 items-start">
           <h2 id="original-heading" className="font-semibold">
             Original
           </h2>
         </header>
-        <div className="min-h-0 flex-1">
+        <div className="min-h-0 min-w-0 flex-1 overflow-hidden">
           <JsonSource source={source} label="Original JSON" />
         </div>
       </section>
       <section
         aria-labelledby="transform-code-label"
-        className="flex min-h-80 min-w-0 flex-col gap-2 min-[800px]:row-span-3 min-[800px]:grid min-[800px]:min-h-0 min-[800px]:grid-rows-subgrid"
+        className="flex min-h-80 min-w-0 flex-col gap-2 overflow-hidden min-[800px]:min-h-0"
       >
-        <header className="flex min-h-8 shrink-0 flex-wrap items-center justify-between gap-2">
+        <header className="flex min-h-16 shrink-0 flex-col items-start gap-2">
           <h2 id="transform-code-label" className="font-semibold">
             JavaScript transform
           </h2>
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" size="sm" disabled={disabled || transform.running !== null} onClick={onRun}>
+            <Button type="button" size="xs" disabled={disabled || transform.running !== null} onClick={onRun}>
               {transform.running ? "Running..." : "Run transform"}
             </Button>
-            <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={onReset}>
+            <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={onReset}>
               Reset transform
             </Button>
           </div>
         </header>
         <JavaScriptEditor value={transform.draft} onChange={onEdit} />
-        <p className="shrink-0 text-muted-foreground">
+        <p className="max-h-20 shrink-0 overflow-auto text-muted-foreground">
           Return the JSON value to display, e.g. <code>return source.items;</code> Only run code you trust.
         </p>
       </section>
       <section
         aria-labelledby="result-heading"
-        className="flex min-h-80 min-w-0 flex-col gap-2 min-[800px]:row-span-3 min-[800px]:grid min-[800px]:min-h-0 min-[800px]:grid-rows-subgrid"
+        className="flex min-h-80 min-w-0 flex-col gap-2 overflow-hidden min-[800px]:min-h-0"
       >
-        <header className="flex min-h-8 shrink-0 flex-wrap items-center justify-between gap-2">
+        <header className="flex min-h-16 shrink-0 flex-col items-start gap-2">
           <h2 id="result-heading" className="font-semibold">
             Result
           </h2>
@@ -64,7 +64,7 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
             {transform.running ? "Running" : pendingEdits ? "Unrun edits" : "Applied"}
           </p>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col gap-2">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 overflow-hidden">
           {transform.error && (
             <p
               role="alert"
@@ -73,7 +73,7 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
               {transform.error} Previous result retained.
             </p>
           )}
-          <div className="min-h-0 flex-1">
+          <div className="min-h-0 min-w-0 flex-1 overflow-hidden">
             <JsonSource source={transform.result} label="Result JSON" />
           </div>
         </div>
