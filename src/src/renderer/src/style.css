@@ -29,46 +29,48 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #f7f7f7;
-  --foreground: #242424;
-  --card: #ffffff;
-  --card-foreground: #242424;
-  --popover: #ffffff;
-  --popover-foreground: #242424;
-  --primary: #242424;
-  --primary-foreground: #fafafa;
-  --secondary: #f0f0f0;
-  --secondary-foreground: #242424;
-  --muted: #f0f0f0;
-  --muted-foreground: #737373;
-  --accent: #f0f0f0;
-  --accent-foreground: #242424;
-  --destructive: #dc2626;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a3a3a3;
+  --background: #eef2fa;
+  --foreground: #182548;
+  --card: #fbfcff;
+  --card-foreground: #182548;
+  --popover: #fbfcff;
+  --popover-foreground: #182548;
+  --primary: #4054b8;
+  --primary-foreground: #ffffff;
+  --secondary: #cceee8;
+  --secondary-foreground: #164b51;
+  --muted: #e2e8f5;
+  --muted-foreground: #52617e;
+  --accent: #d7eee9;
+  --accent-foreground: #173f4c;
+  --destructive: #b42332;
+  --border: #c8d3e6;
+  --input: #b9c8df;
+  --ring: #5269c8;
+  color-scheme: light;
   font-family: system-ui, sans-serif;
 }
 
 .dark {
-  --background: #171717;
-  --foreground: #fafafa;
-  --card: #262626;
-  --card-foreground: #fafafa;
-  --popover: #262626;
-  --popover-foreground: #fafafa;
-  --primary: #e5e5e5;
-  --primary-foreground: #262626;
-  --secondary: #404040;
-  --secondary-foreground: #fafafa;
-  --muted: #404040;
-  --muted-foreground: #a3a3a3;
-  --accent: #404040;
-  --accent-foreground: #fafafa;
-  --destructive: #f87171;
-  --border: #404040;
-  --input: #525252;
-  --ring: #737373;
+  --background: #111a30;
+  --foreground: #e9efff;
+  --card: #1b2842;
+  --card-foreground: #e9efff;
+  --popover: #22314d;
+  --popover-foreground: #e9efff;
+  --primary: #90a4ff;
+  --primary-foreground: #101b3a;
+  --secondary: #245550;
+  --secondary-foreground: #d2faf0;
+  --muted: #2a3954;
+  --muted-foreground: #b1c0d9;
+  --accent: #315652;
+  --accent-foreground: #e0fff7;
+  --destructive: #ff9a9f;
+  --border: #405271;
+  --input: #536986;
+  --ring: #8da4ff;
+  color-scheme: dark;
 }
 
 @layer base {

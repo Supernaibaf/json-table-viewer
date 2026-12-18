@@ -52,13 +52,16 @@ function App() {
   return (
     <main className="flex h-dvh min-w-0 flex-col gap-4 overflow-hidden p-6">
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold">JSON Table Viewer</h1>
-          {document && (
-            <p className="truncate text-sm text-muted-foreground" title={document.filename}>
-              {document.filename}
-            </p>
-          )}
+        <div className="flex min-w-0 items-center gap-3">
+          <img src="./app-icon.svg" alt="" className="size-11 shrink-0 rounded-xl" />
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold">JSON Table Viewer</h1>
+            {document && (
+              <p className="truncate text-sm text-muted-foreground" title={document.filename}>
+                {document.filename}
+              </p>
+            )}
+          </div>
         </div>
         <Button type="button" disabled={loading} onClick={() => fileInput.current?.click()}>
           {loading ? "Opening..." : "Open JSON file"}
@@ -110,7 +113,7 @@ function App() {
           </TabsContent>
         </Tabs>
       ) : (
-        <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-dashed p-12 text-center">
+        <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-dashed bg-card p-12 text-center">
           <h2 className="text-lg font-semibold">Open a JSON file to get started</h2>
           <p className="mt-2 text-muted-foreground">Explore its data in a table or view the original source.</p>
         </div>

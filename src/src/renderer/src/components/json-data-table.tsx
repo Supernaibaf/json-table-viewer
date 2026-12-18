@@ -93,9 +93,9 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
           This JSON document has no rows.
         </p>
       ) : (
-        <div className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg border">
+        <div className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg border bg-card">
           <Table aria-label="JSON data" containerClassName="h-full overflow-auto">
-            <TableHeader className="sticky top-0 z-10 bg-card shadow-sm">
+            <TableHeader className="sticky top-0 z-10 bg-secondary shadow-sm">
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>
                   {group.headers.map((header) => {
