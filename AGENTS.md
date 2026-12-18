@@ -12,3 +12,6 @@ npm run format:check
 
 Fix any issues introduced by your changes. Report any checks that cannot pass
 or cannot be run.
+
+When writing tests, wrap each top-level test suite in a `describe` block named
+after the method or function under test.
