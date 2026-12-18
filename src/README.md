@@ -29,6 +29,26 @@ Opening another file resets the transform and table controls and selects the Tab
 Unreadable or malformed JSON produces an error without replacing the current
 document. File contents are read locally; they are not uploaded.
 
+### Opening files from Finder or Explorer
+
+In the packaged app, use **Open With > JSON Table Viewer** on a `.json` file
+in Finder or Windows Explorer. Each externally opened file gets its own window,
+including when the app is already running. Windows keep their documents,
+transforms, and table controls independent. **File > New Window** (**Cmd+N** on
+macOS, **Ctrl+N** on Windows/Linux) opens an empty window. The in-app **Open JSON
+file** button continues to replace the document in its current window.
+
+On macOS, move the packaged `.app` to Applications and launch it once so Finder
+can discover it. On Windows, keep the packaged folder in a permanent location
+and launch its `.exe` once to register the current user's Open With entry;
+administrator privileges are not required. You can also use Explorer's
+**Open with > Choose another app** to browse to the executable. Registration
+does not change your default JSON app. If you move the Windows app, launch it
+again to update the registered path. After deleting it, any registered entry
+may remain until removed from `HKEY_CURRENT_USER\Software\Classes`.
+
+You can also pass one or more `.json` paths to the packaged executable on the command line.
+
 Use the theme icons in the header to choose Light or Dark, or select System
 (the default) to follow the operating system's appearance. Your choice is
 saved between launches.
@@ -112,7 +132,7 @@ Run `npm run lint` to check the JavaScript, TypeScript, and React code with
 ESLint's recommended rules. Run `npm run format` to format the project with
 Prettier, or `npm run format:check` to check formatting without changing files.
 
-Run `npm test` for the JSON normalization, value-sorting, source-highlighting,
+Run `npm test` for file opening and association, JSON normalization, value-sorting, source-highlighting,
 and transformation tests, using Node's built-in test runner.
 
 To add another shadcn/ui component, run `npx shadcn@latest add <component>`

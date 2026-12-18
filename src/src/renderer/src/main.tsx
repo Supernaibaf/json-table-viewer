@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { JsonDataTable } from "@/components/json-data-table";
 import { ThemeSwitcher } from "@/components/theme-switcher";
@@ -39,45 +39,74 @@ function App() {
   const [error, setError] = useState("");
   const [themePreference, setThemePreference] = useState(theme.getPreference);
 
-  function updateDocumentTransform(action: TransformAction) {
+  const updateDocumentTransform = useCallback((action: TransformAction) => {
     setDocument((current) =>
       current ? { ...current, transform: updateTransform(current.transform, action) } : current,
     );
-  }
+  }, []);
 
-  function cancelTransform() {
+  const cancelTransform = useCallback(() => {
     runSequence.current++;
     window.transformApi.cancel();
     updateDocumentTransform({ type: "cancel" });
-  }
+  }, [updateDocumentTransform]);
 
-  async function openFile(file: File) {
-    if (opening.current) return;
-    opening.current = true;
-    cancelTransform();
-    setLoading(true);
-    setError("");
+  const openFile = useCallback(
+    async (file: { name: string; text(): Promise<string> }) => {
+      if (opening.current) return;
+      opening.current = true;
+      cancelTransform();
+      setLoading(true);
+      setError("");
 
-    try {
-      const source = await file.text();
-      const parsed: unknown = JSON.parse(source);
-      const data = normalizeJson(parsed);
-      setDocument((previous) => ({
-        version: (previous?.version ?? 0) + 1,
-        filename: file.name,
-        source,
-        transform: createTransformState(source, data),
-      }));
-      setTab("table");
-    } catch (cause) {
-      setError(
-        `Could not open "${file.name}": ${cause instanceof Error ? cause.message : "An unexpected error occurred."}`,
-      );
-    } finally {
-      opening.current = false;
-      setLoading(false);
-    }
-  }
+      try {
+        const source = await file.text();
+        const parsed: unknown = JSON.parse(source);
+        const data = normalizeJson(parsed);
+        setDocument((previous) => ({
+          version: (previous?.version ?? 0) + 1,
+          filename: file.name,
+          source,
+          transform: createTransformState(source, data),
+        }));
+        setTab("table");
+      } catch (cause) {
+        setError(
+          `Could not open "${file.name}": ${cause instanceof Error ? cause.message : "An unexpected error occurred."}`,
+        );
+      } finally {
+        opening.current = false;
+        setLoading(false);
+      }
+    },
+    [cancelTransform],
+  );
+
+  useEffect(() => {
+    let active = true;
+    void window.documentApi.initial().then(
+      (file) => {
+        if (!active || !file) return;
+        void openFile({
+          name: file.filename,
+          text: async () => {
+            if (file.error !== undefined) throw new Error(file.error);
+            return file.source;
+          },
+        });
+      },
+      (cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : "Could not open the initial document.");
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [openFile]);
+
+  useEffect(() => {
+    window.document.title = document ? `${document.filename} - JSON Table Viewer` : "JSON Table Viewer";
+  }, [document]);
 
   async function runTransform() {
     if (!document || loading || document.transform.running) return;
