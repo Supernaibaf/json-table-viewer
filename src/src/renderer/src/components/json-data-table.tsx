@@ -1,14 +1,20 @@
 import { memo, useMemo, useState } from "react";
 import {
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createColumnHelper,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
-  type ColumnDef,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  tableFeatures,
+  useTable,
   type ColumnFiltersState,
   type FilterFn,
+  type Row,
   type SortingState,
 } from "@tanstack/react-table";
 import { Button } from "@/components/ui/button";
@@ -18,8 +24,24 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { compareCells, formatCell, type JsonCell, type JsonRow, type JsonTableData } from "@/lib/json-table";
 
-const includesText: FilterFn<JsonRow> = (row, columnId, filter: string) =>
+const features = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  globalFilteringFeature,
+  rowSortingFeature,
+  rowPaginationFeature,
+  filteredRowModel: createFilteredRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+});
+
+const columnHelper = createColumnHelper<typeof features, JsonRow>();
+
+const includesText: FilterFn<typeof features, JsonRow> = (row, columnId, filter: string) =>
   formatCell(row.getValue<JsonCell | undefined>(columnId)).toLowerCase().includes(filter.toLowerCase());
+
+const compareJsonRows = (left: Row<typeof features, JsonRow>, right: Row<typeof features, JsonRow>, columnId: string) =>
+  compareCells(left.getValue<JsonCell | undefined>(columnId), right.getValue<JsonCell | undefined>(columnId));
 
 const pageSizes = [25, 50, 100].map((size) => ({ label: String(size), value: size }));
 
@@ -27,24 +49,27 @@ export const JsonDataTable = memo(function JsonDataTable({ data }: { data: JsonT
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
-  const columns = useMemo<ColumnDef<JsonRow>[]>(
+  const columns = useMemo(
     () =>
-      data.columns.map(({ id, label }) => ({
-        id,
-        header: label,
-        accessorFn: (row) => row[id],
-        cell: ({ getValue }) => formatCell(getValue<JsonCell | undefined>()),
-        sortingFn: (left, right, columnId) =>
-          compareCells(left.getValue<JsonCell | undefined>(columnId), right.getValue<JsonCell | undefined>(columnId)),
-        sortDescFirst: false,
-        sortUndefined: "last",
-        filterFn: includesText,
-        enableGlobalFilter: true,
-      })),
+      columnHelper.columns(
+        data.columns.map(({ id, label }) =>
+          columnHelper.accessor((row) => row[id], {
+            id,
+            header: label,
+            cell: (info) => formatCell(info.getValue()),
+            sortFn: compareJsonRows,
+            sortDescFirst: false,
+            sortUndefined: "last",
+            filterFn: includesText,
+            enableGlobalFilter: true,
+          }),
+        ),
+      ),
     [data.columns],
   );
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data: data.rows,
     columns,
     state: { sorting, columnFilters, globalFilter },
@@ -54,11 +79,7 @@ export const JsonDataTable = memo(function JsonDataTable({ data }: { data: JsonT
     globalFilterFn: includesText,
     // JSON columns can start with null, booleans, or missing values.
     getColumnCanGlobalFilter: () => true,
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    initialState: { pagination: { pageSize: 25 } },
+    initialState: { pagination: { pageIndex: 0, pageSize: 25 } },
   });
 
   const filteredCount = table.getFilteredRowModel().rows.length;
@@ -205,7 +226,7 @@ export const JsonDataTable = memo(function JsonDataTable({ data }: { data: JsonT
           <span>Rows per page</span>
           <Select
             items={pageSizes}
-            value={table.getState().pagination.pageSize}
+            value={table.state.pagination.pageSize}
             onValueChange={(size) => {
               if (size === null) return;
               table.setPageSize(size);
@@ -237,7 +258,7 @@ export const JsonDataTable = memo(function JsonDataTable({ data }: { data: JsonT
             Previous
           </Button>
           <span>
-            Page {table.getState().pagination.pageIndex + 1} of {pageCount}
+            Page {table.state.pagination.pageIndex + 1} of {pageCount}
           </span>
           <Button
             variant="outline"
