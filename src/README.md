@@ -15,22 +15,56 @@ Click **Open JSON file** to select a local file. Once it opens, switch between:
   combine, are case-insensitive, and match displayed text. **Reset table**
   clears sorting and filters. **Rows per page** offers 25 (the default), 50, or
   100 rows. Changing the page size returns to the first page.
-- **Source**: The original file text, including its whitespace, displayed
-  read-only with line numbers and JSON syntax highlighting. The line-number
-  gutter stays visible during horizontal scrolling and is excluded from text
-  selection. Table sorting and filtering do not change the source.
+- **Source**: The read-only original file text, an editable JavaScript transform,
+  and the read-only result used by the table. Both JSON panes have line numbers
+  and syntax highlighting; their gutters remain visible while scrolling
+  horizontally and are excluded from text selection. Table sorting and filtering
+  do not change the source or result.
 
 The tabs stay above the active view. Table and Source fill the remaining window
 space and scroll internally, keeping the page and pagination controls in place.
 Table headers stay visible while scrolling through rows.
 
-Opening another file resets the table controls and selects the Table tab.
+Opening another file resets the transform and table controls and selects the Table tab.
 Unreadable or malformed JSON produces an error without replacing the current
 document. File contents are read locally; they are not uploaded.
 
 Use the theme icons in the header to choose Light or Dark, or select System
 (the default) to follow the operating system's appearance. Your choice is
 saved between launches.
+
+### Transforming JSON
+
+The Source tab starts with an identity function. Edit it and click **Run
+transform** to apply it; edits are not run automatically. The synchronous
+function receives a fresh copy of the complete original JSON and must return
+a JSON value. For example, to display an `items` array:
+
+```js
+function transform(source) {
+  return source.items;
+}
+```
+
+Objects, arrays, and primitive JSON values are supported. Values such as
+`undefined`, functions, promises, non-finite numbers, circular references,
+and class instances are rejected rather than silently converted. The original
+file and its displayed text are never modified, even if the function mutates
+its input.
+
+The Result pane and Table show the last successfully applied result. Syntax,
+runtime, invalid-result, and timeout errors leave that result in place. Unrun
+edits are indicated separately. **Reset transform** cancels a running transform
+and restores the original result and identity function. Applying or resetting a
+result resets table sorting, filters, and pagination. The editor and result are
+kept in memory only and are reset when another file opens or the app closes.
+
+Transforms run in a separate disposable Electron renderer without Node.js or
+the app's renderer bridge. Network requests are restricted by its content
+security policy and session, and execution times out after five seconds. This
+reduces accidental interference but is **not a secure sandbox for untrusted
+code**: only run scripts you trust. The timeout does not limit memory use or
+the time needed to expand and display a large result.
 
 ### Flattening and array expansion
 
@@ -67,8 +101,8 @@ Run `npm run lint` to check the JavaScript, TypeScript, and React code with
 ESLint's recommended rules. Run `npm run format` to format the project with
 Prettier, or `npm run format:check` to check formatting without changing files.
 
-Run `npm test` for the JSON normalization, value-sorting, and source-highlighting tests, using Node's
-built-in test runner.
+Run `npm test` for the JSON normalization, value-sorting, source-highlighting,
+and transformation tests, using Node's built-in test runner.
 
 To add another shadcn/ui component, run `npx shadcn@latest add <component>`
 from this directory. Components are generated under `src/renderer/src/components`.
