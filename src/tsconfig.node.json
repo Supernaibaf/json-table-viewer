@@ -7,5 +7,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["electron.vite.config.ts", "src/main/**/*.ts"]
+  "include": ["electron.vite.config.ts", "src/main/**/*.ts"],
+  "exclude": ["src/main/**/*.test.ts"]
 }
