@@ -18,7 +18,7 @@ export const JsonSource = memo(function JsonSource({
       className="json-source flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border bg-card text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       <div className="min-h-0 min-w-0 flex-1 overflow-auto">
-        <div className="flex min-h-full w-max min-w-full items-start">
+        <div className="flex min-h-full w-max min-w-full items-stretch">
           <div
             aria-hidden="true"
             className="sticky left-0 z-10 shrink-0 select-none border-r bg-card px-3 py-4 text-right font-mono leading-6 text-muted-foreground"
