@@ -1,9 +1,10 @@
 # Agent instructions
 
-Before completing work, ensure the build, linter, and formatter checks pass.
+Before completing work, ensure the tests, build, linter, and formatter checks pass.
 From `src/`, run:
 
 ```sh
+npm test
 npm run build
 npm run lint
 npm run format:check

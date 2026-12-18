@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { compareCells, formatCell, normalizeJson } from "../src/renderer/src/lib/json-table.ts";
+import { compareCells, formatCell, normalizeJson } from "./json-table.ts";
 
 function displayedRows(value: unknown) {
   const { columns, rows } = normalizeJson(value);

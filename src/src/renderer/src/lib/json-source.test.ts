@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { highlightJson } from "../src/renderer/src/lib/json-source.ts";
+import { highlightJson } from "./json-source.ts";
 
 test("highlights JSON properties and scalar values without changing their text", () => {
   const source = '{"name":"Hello","count":-1.25e+2,"enabled":true,"other":false,"empty":null}';
