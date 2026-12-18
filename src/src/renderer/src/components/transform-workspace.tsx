@@ -1,4 +1,5 @@
 import { JsonSource } from "@/components/json-source";
+import { JavaScriptEditor } from "@/components/javascript-editor";
 import { Button } from "@/components/ui/button";
 import type { TransformState } from "@/lib/transform-state";
 
@@ -44,16 +45,10 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
           </div>
         </section>
         <section className="flex min-h-64 min-w-0 flex-col gap-2 min-[800px]:min-h-0">
-          <label htmlFor="transform-code" className="shrink-0 font-semibold">
+          <h2 id="transform-code-label" className="shrink-0 font-semibold">
             JavaScript transform
-          </label>
-          <textarea
-            id="transform-code"
-            spellCheck={false}
-            value={transform.draft}
-            onChange={(event) => onEdit(event.currentTarget.value)}
-            className="min-h-0 min-w-0 flex-1 resize-none rounded-lg border bg-card p-4 font-mono text-sm leading-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-          />
+          </h2>
+          <JavaScriptEditor value={transform.draft} onChange={onEdit} />
           <p className="shrink-0 text-muted-foreground">
             Return the JSON value to display, e.g. <code>return source.items;</code> Only run code you trust.
           </p>

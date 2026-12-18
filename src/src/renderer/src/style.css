@@ -47,6 +47,10 @@
   --border: #c8d3e6;
   --input: #b9c8df;
   --ring: #5269c8;
+  --js-keyword: #1d4ed8;
+  --js-string: #166534;
+  --js-number: #9a3412;
+  --js-function: #6d28d9;
   color-scheme: light;
   font-family: system-ui, sans-serif;
 }
@@ -70,6 +74,10 @@
   --border: #405271;
   --input: #536986;
   --ring: #8da4ff;
+  --js-keyword: #93c5fd;
+  --js-string: #86efac;
+  --js-number: #fdba74;
+  --js-function: #c4b5fd;
   color-scheme: dark;
 }
 

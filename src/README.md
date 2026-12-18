@@ -35,7 +35,8 @@ saved between launches.
 
 ### Transforming JSON
 
-The Source tab starts with an identity function. Edit it and click **Run
+The Source tab starts with an identity function in a JavaScript editor with
+syntax highlighting and line numbers. Edit it and click **Run
 transform** to apply it; edits are not run automatically. The synchronous
 function receives a fresh copy of the complete original JSON and must return
 a JSON value. For example, to display an `items` array:
