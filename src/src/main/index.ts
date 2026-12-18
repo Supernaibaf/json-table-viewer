@@ -1,5 +1,6 @@
-import { app, BrowserWindow, nativeImage } from "electron";
+import { app, BrowserWindow, ipcMain, nativeImage } from "electron";
 import { join } from "node:path";
+import { TransformRunner } from "./transform-runner";
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -10,7 +11,27 @@ function createWindow(): void {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      preload: join(import.meta.dirname, "../preload/index.cjs"),
     },
+  });
+
+  const runner = new TransformRunner();
+  const isMainFrame = (event: Electron.IpcMainInvokeEvent | Electron.IpcMainEvent) =>
+    event.sender === window.webContents && event.senderFrame === window.webContents.mainFrame;
+
+  ipcMain.handle("transform:run", (event, source: unknown, code: unknown) => {
+    if (!isMainFrame(event) || typeof source !== "string" || typeof code !== "string") {
+      throw new Error("Invalid transformation request.");
+    }
+    return runner.run(source, code);
+  });
+  ipcMain.on("transform:cancel", (event) => {
+    if (isMainFrame(event)) runner.cancel();
+  });
+  window.on("closed", () => {
+    runner.cancel();
+    ipcMain.removeHandler("transform:run");
+    ipcMain.removeAllListeners("transform:cancel");
   });
 
   if (!app.isPackaged && process.env.ELECTRON_RENDERER_URL) {

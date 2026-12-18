@@ -4,6 +4,13 @@ import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   main: {},
+  preload: {
+    build: {
+      rollupOptions: {
+        output: { format: "cjs" },
+      },
+    },
+  },
   renderer: {
     plugins: [tailwindcss()],
     resolve: {
