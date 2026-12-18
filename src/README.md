@@ -58,6 +58,10 @@ title has a status icon for applied results, unrun edits, running transforms,
 or failures; hover over or focus an icon for its styled tooltip. Errors appear directly
 above the resulting JSON.
 
+With focus in the Source workspace, press **Cmd+Enter** (macOS) or **Ctrl+Enter**
+to run the transform. Add **Shift** to reset it, including cancelling a running
+transform. The shortcuts also appear in the button tooltips.
+
 The Result pane and Table show the last successfully applied result. Syntax,
 runtime, invalid-result, and timeout errors leave that result in place. Unrun
 edits are indicated separately. **Reset transform** cancels a running transform

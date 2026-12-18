@@ -4,6 +4,7 @@ import { JavaScriptEditor } from "@/components/javascript-editor";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { TransformState } from "@/lib/transform-state";
+import { getTransformShortcut } from "@/lib/transform-shortcuts";
 
 interface TransformWorkspaceProps {
   source: string;
@@ -32,7 +33,18 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
         : CircleCheck;
 
   return (
-    <div className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 overflow-y-auto min-[800px]:grid-cols-3 min-[800px]:grid-rows-1 min-[800px]:overflow-hidden">
+    <div
+      className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 overflow-y-auto min-[800px]:grid-cols-3 min-[800px]:grid-rows-1 min-[800px]:overflow-hidden"
+      onKeyDownCapture={(event) => {
+        const shortcut = getTransformShortcut(event.nativeEvent);
+        if (!shortcut) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (disabled) return;
+        if (shortcut === "reset") onReset();
+        else if (!transform.running) onRun();
+      }}
+    >
       <section
         aria-labelledby="original-heading"
         className="flex min-h-80 min-w-0 flex-col gap-2 overflow-hidden min-[800px]:min-h-0"
@@ -65,6 +77,7 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
                     type="button"
                     size="icon-sm"
                     aria-label="Run transform"
+                    aria-keyshortcuts="Control+Enter Meta+Enter"
                     disabled={disabled || transform.running !== null}
                     onClick={onRun}
                   />
@@ -76,7 +89,10 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
                   <Play aria-hidden="true" />
                 )}
               </TooltipTrigger>
-              <TooltipContent>{transform.running ? "Running transform" : "Run transform"}</TooltipContent>
+              <TooltipContent>
+                {transform.running ? "Running transform" : "Run transform"}
+                <kbd className="whitespace-nowrap rounded border border-background/30 px-1">Ctrl/Cmd+Enter</kbd>
+              </TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger
@@ -86,6 +102,7 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
                     size="icon-sm"
                     variant="outline"
                     aria-label="Reset transform"
+                    aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter"
                     disabled={disabled}
                     onClick={onReset}
                   />
@@ -93,7 +110,10 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
               >
                 <RotateCcw aria-hidden="true" />
               </TooltipTrigger>
-              <TooltipContent>Reset transform</TooltipContent>
+              <TooltipContent>
+                Reset transform
+                <kbd className="whitespace-nowrap rounded border border-background/30 px-1">Ctrl/Cmd+Shift+Enter</kbd>
+              </TooltipContent>
             </Tooltip>
           </div>
         </header>
