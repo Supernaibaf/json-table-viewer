@@ -53,8 +53,10 @@ and class instances are rejected rather than silently converted. The original
 file and its displayed text are never modified, even if the function mutates
 its input.
 
-Run and Reset controls sit above the JavaScript editor. The Result header shows
-the execution status, and errors appear directly above its JSON.
+Run and Reset icon buttons sit beside the JavaScript editor title. The Result
+title has a status icon for applied results, unrun edits, running transforms,
+or failures; hover over an icon for its description. Errors appear directly
+above the resulting JSON.
 
 The Result pane and Table show the last successfully applied result. Syntax,
 runtime, invalid-result, and timeout errors leave that result in place. Unrun
