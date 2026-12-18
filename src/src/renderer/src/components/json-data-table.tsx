@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Select } from "@base-ui/react/select";
 import {
   flexRender,
   getCoreRowModel,
@@ -15,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { compareCells, formatCell, type JsonCell, type JsonRow, type JsonTableData } from "@/lib/json-table";
 
@@ -204,7 +204,7 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
         </p>
         <div className="flex items-center gap-2">
           <span>Rows per page</span>
-          <Select.Root
+          <Select
             items={pageSizes}
             value={table.getState().pagination.pageSize}
             onValueChange={(size) => {
@@ -213,58 +213,19 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
               table.setPageIndex(0);
             }}
           >
-            <Select.Trigger
-              aria-label="Rows per page"
-              className="flex h-8 min-w-20 items-center justify-between gap-3 rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-            >
-              <Select.Value />
-              <Select.Icon>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="size-4 text-muted-foreground"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </Select.Icon>
-            </Select.Trigger>
-            <Select.Portal>
-              <Select.Positioner side="top" sideOffset={4} align="start" alignItemWithTrigger={false} className="z-50">
-                <Select.Popup className="min-w-[var(--anchor-width)] rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none">
-                  <Select.List>
-                    {pageSizes.map(({ value, label }) => (
-                      <Select.Item
-                        key={value}
-                        value={value}
-                        className="flex cursor-default items-center justify-between gap-4 rounded-md px-2 py-1.5 text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
-                      >
-                        <Select.ItemText>{label}</Select.ItemText>
-                        <Select.ItemIndicator>
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="size-4 text-primary"
-                            aria-hidden="true"
-                          >
-                            <path d="m5 12 4 4L19 6" />
-                          </svg>
-                        </Select.ItemIndicator>
-                      </Select.Item>
-                    ))}
-                  </Select.List>
-                </Select.Popup>
-              </Select.Positioner>
-            </Select.Portal>
-          </Select.Root>
+            <SelectTrigger aria-label="Rows per page" className="min-w-20 focus-visible:ring-inset">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent side="top" align="start" alignItemWithTrigger={false}>
+              <SelectGroup>
+                {pageSizes.map(({ value, label }) => (
+                  <SelectItem key={value} value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
         <div className="flex items-center gap-3">
           <Button
