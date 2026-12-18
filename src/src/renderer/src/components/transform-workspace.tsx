@@ -1,4 +1,14 @@
-import { CircleAlert, CircleCheck, LoaderCircle, PencilLine, Play, RotateCcw } from "lucide-react";
+import {
+  ArrowBigUp,
+  CircleAlert,
+  CircleCheck,
+  Command,
+  CornerDownLeft,
+  LoaderCircle,
+  PencilLine,
+  Play,
+  RotateCcw,
+} from "lucide-react";
 import { JsonSource } from "@/components/json-source";
 import { JavaScriptEditor } from "@/components/javascript-editor";
 import { Button } from "@/components/ui/button";
@@ -13,6 +23,26 @@ interface TransformWorkspaceProps {
   onEdit(code: string): void;
   onRun(): void;
   onReset(): void;
+}
+
+function TransformShortcut({ reset = false }: { reset?: boolean }) {
+  const mac = window.transformApi.platform === "darwin";
+  return (
+    <kbd
+      aria-label={`${mac ? "Command" : "Control"}+${reset ? "Shift+" : ""}Enter`}
+      className="inline-flex items-center gap-0.5 whitespace-nowrap rounded border border-background/30 px-1"
+    >
+      {mac ? (
+        <>
+          {reset && <ArrowBigUp aria-hidden="true" className="size-3" />}
+          <Command aria-hidden="true" className="size-3" />
+          <CornerDownLeft aria-hidden="true" className="size-3" />
+        </>
+      ) : (
+        `Ctrl+${reset ? "Shift+" : ""}Enter`
+      )}
+    </kbd>
+  );
 }
 
 export function TransformWorkspace({ source, transform, disabled, onEdit, onRun, onReset }: TransformWorkspaceProps) {
@@ -91,7 +121,7 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
               </TooltipTrigger>
               <TooltipContent>
                 {transform.running ? "Running transform" : "Run transform"}
-                <kbd className="whitespace-nowrap rounded border border-background/30 px-1">Ctrl/Cmd+Enter</kbd>
+                <TransformShortcut />
               </TooltipContent>
             </Tooltip>
             <Tooltip>
@@ -112,7 +142,7 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
               </TooltipTrigger>
               <TooltipContent>
                 Reset transform
-                <kbd className="whitespace-nowrap rounded border border-background/30 px-1">Ctrl/Cmd+Shift+Enter</kbd>
+                <TransformShortcut reset />
               </TooltipContent>
             </Tooltip>
           </div>

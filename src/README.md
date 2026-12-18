@@ -60,7 +60,8 @@ above the resulting JSON.
 
 With focus in the Source workspace, press **Cmd+Enter** (macOS) or **Ctrl+Enter**
 to run the transform. Add **Shift** to reset it, including cancelling a running
-transform. The shortcuts also appear in the button tooltips.
+transform. The button tooltips show macOS key icons on Mac and Ctrl/Shift/Enter
+labels on Windows and Linux.
 
 The Result pane and Table show the last successfully applied result. Syntax,
 runtime, invalid-result, and timeout errors leave that result in place. Unrun
