@@ -195,10 +195,17 @@ function App() {
           </TabsContent>
         </Tabs>
       ) : (
-        <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-dashed bg-card p-12 text-center">
-          <h2 className="text-lg font-semibold">Open a JSON file to get started</h2>
-          <p className="mt-2 text-muted-foreground">Explore its data in a table or view the original source.</p>
-        </div>
+        <button
+          type="button"
+          disabled={loading}
+          onClick={() => fileInput.current?.click()}
+          className="min-h-0 flex-1 cursor-pointer overflow-auto rounded-lg border border-dashed bg-card p-12 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed"
+        >
+          <span className="block text-lg font-semibold">Open a JSON file to get started</span>
+          <span className="mt-2 block text-muted-foreground">
+            Explore its data in a table or view the original source.
+          </span>
+        </button>
       )}
     </main>
   );
