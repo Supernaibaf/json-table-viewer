@@ -5,7 +5,14 @@ import { JsonSource } from "@/components/json-source";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { normalizeJson, type JsonTableData } from "@/lib/json-table";
+import { createThemeController } from "@/lib/theme";
 import "./style.css";
+
+const theme = createThemeController({
+  root: document.documentElement,
+  media: window.matchMedia("(prefers-color-scheme: dark)"),
+  storage: () => window.localStorage,
+});
 
 interface OpenDocument {
   version: number;
@@ -21,6 +28,7 @@ function App() {
   const [tab, setTab] = useState<"table" | "source">("table");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [themePreference, setThemePreference] = useState(theme.getPreference);
 
   async function openFile(file: File) {
     if (opening.current) return;
@@ -63,9 +71,28 @@ function App() {
             )}
           </div>
         </div>
-        <Button type="button" disabled={loading} onClick={() => fileInput.current?.click()}>
-          {loading ? "Opening..." : "Open JSON file"}
-        </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-2 text-sm">
+            Theme
+            <select
+              className="h-9 rounded-md border border-input bg-card px-2 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              value={themePreference}
+              onChange={(event) => {
+                const next = event.currentTarget.value;
+                if (next !== "system" && next !== "light" && next !== "dark") return;
+                theme.setPreference(next);
+                setThemePreference(next);
+              }}
+            >
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <Button type="button" disabled={loading} onClick={() => fileInput.current?.click()}>
+            {loading ? "Opening..." : "Open JSON file"}
+          </Button>
+        </div>
         <input
           ref={fileInput}
           type="file"

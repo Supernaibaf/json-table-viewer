@@ -28,6 +28,10 @@ Opening another file resets the table controls and selects the Table tab.
 Unreadable or malformed JSON produces an error without replacing the current
 document. File contents are read locally; they are not uploaded.
 
+Use **Theme** in the header to choose Light or Dark, or select System (the
+default) to follow the operating system's appearance. Your choice is saved
+between launches.
+
 ### Flattening and array expansion
 
 Array elements become separate rows, repeating the containing object's other
