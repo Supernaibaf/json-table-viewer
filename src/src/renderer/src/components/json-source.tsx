@@ -1,7 +1,13 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { highlightJson } from "@/lib/json-source";
 
-export function JsonSource({ source, label = "JSON source" }: { source: string; label?: string }) {
+export const JsonSource = memo(function JsonSource({
+  source,
+  label = "JSON source",
+}: {
+  source: string;
+  label?: string;
+}) {
   const { tokens, lineCount } = useMemo(() => highlightJson(source), [source]);
 
   return (
@@ -32,4 +38,4 @@ export function JsonSource({ source, label = "JSON source" }: { source: string; 
       </div>
     </div>
   );
-}
+});

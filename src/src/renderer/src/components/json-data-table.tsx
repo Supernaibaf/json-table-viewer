@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import {
   flexRender,
   getCoreRowModel,
@@ -23,7 +23,7 @@ const includesText: FilterFn<JsonRow> = (row, columnId, filter: string) =>
 
 const pageSizes = [25, 50, 100].map((size) => ({ label: String(size), value: size }));
 
-export function JsonDataTable({ data }: { data: JsonTableData }) {
+export const JsonDataTable = memo(function JsonDataTable({ data }: { data: JsonTableData }) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
@@ -44,7 +44,6 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
     [data.columns],
   );
 
-  // eslint-disable-next-line react-hooks/incompatible-library -- This app does not use React Compiler.
   const table = useReactTable({
     data: data.rows,
     columns,
@@ -253,4 +252,4 @@ export function JsonDataTable({ data }: { data: JsonTableData }) {
       </div>
     </div>
   );
-}
+});
