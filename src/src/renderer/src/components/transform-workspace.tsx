@@ -55,7 +55,7 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
             className="min-h-0 min-w-0 flex-1 resize-none rounded-lg border bg-card p-4 font-mono text-sm leading-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           />
           <p className="shrink-0 text-muted-foreground">
-            Return the JSON value to display. For example: <code>return source.items;</code>
+            Return the JSON value to display, e.g. <code>return source.items;</code> Only run code you trust.
           </p>
         </section>
         <section className="flex min-h-64 min-w-0 flex-col gap-2 min-[800px]:min-h-0">
