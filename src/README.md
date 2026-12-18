@@ -55,7 +55,7 @@ its input.
 
 Run and Reset icon buttons sit beside the JavaScript editor title. The Result
 title has a status icon for applied results, unrun edits, running transforms,
-or failures; hover over an icon for its description. Errors appear directly
+or failures; hover over or focus an icon for its styled tooltip. Errors appear directly
 above the resulting JSON.
 
 The Result pane and Table show the last successfully applied result. Syntax,

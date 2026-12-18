@@ -2,6 +2,7 @@ import { CircleAlert, CircleCheck, LoaderCircle, PencilLine, Play, RotateCcw } f
 import { JsonSource } from "@/components/json-source";
 import { JavaScriptEditor } from "@/components/javascript-editor";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { TransformState } from "@/lib/transform-state";
 
 interface TransformWorkspaceProps {
@@ -50,35 +51,50 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
         className="flex min-h-80 min-w-0 flex-col gap-2 overflow-hidden min-[800px]:min-h-0"
       >
         <header className="flex min-h-8 shrink-0 items-center justify-between gap-2">
-          <h2 id="transform-code-label" title="JavaScript transform" className="min-w-0 truncate font-semibold">
-            JavaScript transform
-          </h2>
+          <Tooltip>
+            <TooltipTrigger render={<h2 id="transform-code-label" className="min-w-0 truncate font-semibold" />}>
+              JavaScript transform
+            </TooltipTrigger>
+            <TooltipContent>JavaScript transform</TooltipContent>
+          </Tooltip>
           <div className="flex shrink-0 items-center gap-1">
-            <Button
-              type="button"
-              size="icon-sm"
-              aria-label="Run transform"
-              title={transform.running ? "Running transform" : "Run transform"}
-              disabled={disabled || transform.running !== null}
-              onClick={onRun}
-            >
-              {transform.running ? (
-                <LoaderCircle aria-hidden="true" className="animate-spin" />
-              ) : (
-                <Play aria-hidden="true" />
-              )}
-            </Button>
-            <Button
-              type="button"
-              size="icon-sm"
-              variant="outline"
-              aria-label="Reset transform"
-              title="Reset transform"
-              disabled={disabled}
-              onClick={onReset}
-            >
-              <RotateCcw aria-hidden="true" />
-            </Button>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    aria-label="Run transform"
+                    disabled={disabled || transform.running !== null}
+                    onClick={onRun}
+                  />
+                }
+              >
+                {transform.running ? (
+                  <LoaderCircle aria-hidden="true" className="animate-spin" />
+                ) : (
+                  <Play aria-hidden="true" />
+                )}
+              </TooltipTrigger>
+              <TooltipContent>{transform.running ? "Running transform" : "Run transform"}</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="outline"
+                    aria-label="Reset transform"
+                    disabled={disabled}
+                    onClick={onReset}
+                  />
+                }
+              >
+                <RotateCcw aria-hidden="true" />
+              </TooltipTrigger>
+              <TooltipContent>Reset transform</TooltipContent>
+            </Tooltip>
           </div>
         </header>
         <JavaScriptEditor value={transform.draft} onChange={onEdit} />
@@ -94,14 +110,21 @@ export function TransformWorkspace({ source, transform, disabled, onEdit, onRun,
           <h2 id="result-heading" className="font-semibold">
             Result
           </h2>
-          <p
-            role="status"
-            title={status}
-            className={`flex size-8 shrink-0 items-center justify-center rounded-md bg-muted ${transform.error && !transform.running ? "text-destructive" : "text-muted-foreground"}`}
-          >
-            <StatusIcon aria-hidden="true" className={`size-4 ${transform.running ? "animate-spin" : ""}`} />
-            <span className="sr-only">{status}</span>
-          </p>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <p
+                  role="status"
+                  tabIndex={0}
+                  className={`flex size-8 shrink-0 items-center justify-center rounded-md bg-muted outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${transform.error && !transform.running ? "text-destructive" : "text-muted-foreground"}`}
+                />
+              }
+            >
+              <StatusIcon aria-hidden="true" className={`size-4 ${transform.running ? "animate-spin" : ""}`} />
+              <span className="sr-only">{status}</span>
+            </TooltipTrigger>
+            <TooltipContent>{status}</TooltipContent>
+          </Tooltip>
         </header>
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 overflow-hidden">
           {transform.error && (

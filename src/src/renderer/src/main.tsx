@@ -5,6 +5,7 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 import { TransformWorkspace } from "@/components/transform-workspace";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { normalizeJson } from "@/lib/json-table";
 import { createThemeController } from "@/lib/theme";
 import {
@@ -116,9 +117,12 @@ function App() {
           <div className="min-w-0">
             <h1 className="text-2xl font-bold">JSON Table Viewer</h1>
             {document && (
-              <p className="truncate text-sm text-muted-foreground" title={document.filename}>
-                {document.filename}
-              </p>
+              <Tooltip>
+                <TooltipTrigger render={<p className="truncate text-sm text-muted-foreground" />}>
+                  {document.filename}
+                </TooltipTrigger>
+                <TooltipContent className="break-all">{document.filename}</TooltipContent>
+              </Tooltip>
             )}
           </div>
         </div>
@@ -202,6 +206,8 @@ function App() {
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    <TooltipProvider delay={300}>
+      <App />
+    </TooltipProvider>
   </React.StrictMode>,
 );

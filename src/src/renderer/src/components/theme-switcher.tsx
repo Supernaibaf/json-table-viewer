@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { ThemePreference } from "@/lib/theme";
 
 const themes = [
@@ -39,28 +40,33 @@ export function ThemeSwitcher({
   return (
     <div role="group" aria-label="Theme" className="flex items-center rounded-lg border bg-card p-0.5 shadow-xs">
       {themes.map((theme) => (
-        <Button
-          key={theme.value}
-          type="button"
-          variant={theme.value === value ? "default" : "ghost"}
-          size="icon-sm"
-          aria-label={theme.label}
-          aria-pressed={theme.value === value}
-          title={theme.label}
-          onClick={() => onChange(theme.value)}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        <Tooltip key={theme.value}>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                variant={theme.value === value ? "default" : "ghost"}
+                size="icon-sm"
+                aria-label={theme.label}
+                aria-pressed={theme.value === value}
+                onClick={() => onChange(theme.value)}
+              />
+            }
           >
-            {theme.icon}
-          </svg>
-        </Button>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {theme.icon}
+            </svg>
+          </TooltipTrigger>
+          <TooltipContent>{theme.label}</TooltipContent>
+        </Tooltip>
       ))}
     </div>
   );
