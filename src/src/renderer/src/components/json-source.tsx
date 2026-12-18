@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { highlightJson } from "@/lib/json-source";
 
-export function JsonSource({ source }: { source: string }) {
+export function JsonSource({ source, label = "JSON source" }: { source: string; label?: string }) {
   const { tokens, lineCount } = useMemo(() => highlightJson(source), [source]);
 
   return (
     <div
       role="region"
-      aria-label="JSON source"
+      aria-label={label}
       tabIndex={0}
       className="json-source h-full overflow-auto rounded-lg border bg-card text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >

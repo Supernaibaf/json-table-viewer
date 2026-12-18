@@ -1,12 +1,18 @@
 import React, { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { JsonDataTable } from "@/components/json-data-table";
-import { JsonSource } from "@/components/json-source";
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import { TransformWorkspace } from "@/components/transform-workspace";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { normalizeJson, type JsonTableData } from "@/lib/json-table";
+import { normalizeJson } from "@/lib/json-table";
 import { createThemeController } from "@/lib/theme";
+import {
+  createTransformState,
+  updateTransform,
+  type TransformAction,
+  type TransformState,
+} from "@/lib/transform-state";
 import "./style.css";
 
 const theme = createThemeController({
@@ -19,21 +25,35 @@ interface OpenDocument {
   version: number;
   filename: string;
   source: string;
-  data: JsonTableData;
+  transform: TransformState;
 }
 
 function App() {
   const fileInput = useRef<HTMLInputElement>(null);
   const opening = useRef(false);
+  const runSequence = useRef(0);
   const [document, setDocument] = useState<OpenDocument | null>(null);
   const [tab, setTab] = useState<"table" | "source">("table");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [themePreference, setThemePreference] = useState(theme.getPreference);
 
+  function updateDocumentTransform(action: TransformAction) {
+    setDocument((current) =>
+      current ? { ...current, transform: updateTransform(current.transform, action) } : current,
+    );
+  }
+
+  function cancelTransform() {
+    runSequence.current++;
+    window.transformApi.cancel();
+    updateDocumentTransform({ type: "cancel" });
+  }
+
   async function openFile(file: File) {
     if (opening.current) return;
     opening.current = true;
+    cancelTransform();
     setLoading(true);
     setError("");
 
@@ -45,7 +65,7 @@ function App() {
         version: (previous?.version ?? 0) + 1,
         filename: file.name,
         source,
-        data,
+        transform: createTransformState(source, data),
       }));
       setTab("table");
     } catch (cause) {
@@ -56,6 +76,36 @@ function App() {
       opening.current = false;
       setLoading(false);
     }
+  }
+
+  async function runTransform() {
+    if (!document || loading || document.transform.running) return;
+    const id = ++runSequence.current;
+    const code = document.transform.draft;
+    updateDocumentTransform({ type: "start", id, code });
+    try {
+      const result = await window.transformApi.run(document.source, code);
+      if (runSequence.current !== id) return;
+      if (!result.ok) {
+        updateDocumentTransform({ type: "failure", id, error: result.error });
+        return;
+      }
+      const value: unknown = JSON.parse(result.json);
+      const data = normalizeJson(value);
+      updateDocumentTransform({ type: "success", id, result: result.json, data });
+    } catch (cause) {
+      if (runSequence.current !== id) return;
+      updateDocumentTransform({
+        type: "failure",
+        id,
+        error: cause instanceof Error ? cause.message : "Transformation failed.",
+      });
+    }
+  }
+
+  function resetTransform() {
+    cancelTransform();
+    updateDocumentTransform({ type: "reset" });
   }
 
   return (
@@ -124,10 +174,20 @@ function App() {
             <TabsTrigger value="source">Source</TabsTrigger>
           </TabsList>
           <TabsContent value="table" keepMounted className="min-h-0 min-w-0 overflow-hidden">
-            <JsonDataTable key={document.version} data={document.data} />
+            <JsonDataTable
+              key={`${document.version}-${document.transform.tableVersion}`}
+              data={document.transform.data}
+            />
           </TabsContent>
           <TabsContent value="source" className="min-h-0 min-w-0 overflow-hidden">
-            <JsonSource source={document.source} />
+            <TransformWorkspace
+              source={document.source}
+              transform={document.transform}
+              disabled={loading}
+              onEdit={(code) => updateDocumentTransform({ type: "edit", code })}
+              onRun={() => void runTransform()}
+              onReset={resetTransform}
+            />
           </TabsContent>
         </Tabs>
       ) : (
