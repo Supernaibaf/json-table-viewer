@@ -16,7 +16,7 @@ const highlighting = HighlightStyle.define([
 
 const editorTheme = EditorView.theme({
   "&": { height: "100%", color: "var(--foreground)", backgroundColor: "var(--card)" },
-  "&.cm-focused": { outline: "2px solid var(--ring)", outlineOffset: "-2px" },
+  "&.cm-focused": { outline: "none" },
   ".cm-scroller": { overflow: "auto", fontFamily: "monospace", fontSize: "14px", lineHeight: "24px" },
   ".cm-content": { padding: "16px 0", caretColor: "var(--foreground)" },
   ".cm-line": { padding: "0 16px" },
@@ -79,5 +79,7 @@ export function JavaScriptEditor({ value, onChange }: { value: string; onChange(
     }
   }, [value]);
 
-  return <div ref={container} className="js-editor min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg border" />;
+  return (
+    <div ref={container} className="js-editor relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg border" />
+  );
 }
