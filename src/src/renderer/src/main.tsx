@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { JsonDataTable } from "@/components/json-data-table";
 import { JsonSource } from "@/components/json-source";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { normalizeJson, type JsonTableData } from "@/lib/json-table";
@@ -72,23 +73,13 @@ function App() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-sm">
-            Theme
-            <select
-              className="h-9 rounded-md border border-input bg-card px-2 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-              value={themePreference}
-              onChange={(event) => {
-                const next = event.currentTarget.value;
-                if (next !== "system" && next !== "light" && next !== "dark") return;
-                theme.setPreference(next);
-                setThemePreference(next);
-              }}
-            >
-              <option value="system">System</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </label>
+          <ThemeSwitcher
+            value={themePreference}
+            onChange={(next) => {
+              theme.setPreference(next);
+              setThemePreference(next);
+            }}
+          />
           <Button type="button" disabled={loading} onClick={() => fileInput.current?.click()}>
             {loading ? "Opening..." : "Open JSON file"}
           </Button>
